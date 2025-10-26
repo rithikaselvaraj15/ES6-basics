@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ES6 Feature Showcase</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #dfe9f3, #ffffff);
+      margin: 0;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #007acc;
+      margin-bottom: 20px;
+    }
+    .container {
+      max-width: 700px;
+      background: white;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007acc;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #005f99;
+    }
+    p {
+      color: green;
+      font-size: 15px;
+    }
+    hr {
+      margin: 20px 0;
+    }
+    pre {
+      background: #f7f7f7;
+      padding: 10px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> ES6 Feature Showcase </h1>
+
+  <div class="container">
+
+    <h3>1 Type Your Name (Input + Template Literals)</h3>
+    <input type="text" id="nameInput" placeholder="Enter your name here">
+    <p id="greetMsg"></p>
+
+    <hr>
+
+    <h3>2 Click Button (Arrow Function + DOM Event)</h3>
+    <button id="clickBtn">Click Me</button>
+    <p id="clickOutput"></p>
+
+    <hr>
+
+    <h3>3 Enter Details (Form + Default Parameters)</h3>
+    <form id="infoForm">
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <input type="number" id="age" placeholder="Enter your age">
+      <button type="submit">Submit</button>
+    </form>
+    <p id="formMessage"></p>
+
+    <hr>
+
+    <h3>4 Car Info (Class + Object Creation)</h3>
+    <button id="showCarBtn">Show Car Info</button>
+    <p id="carOutput"></p>
+
+    <hr>
+
+    <h3>5 Array Operations (Spread + Destructuring)</h3>
+    <button id="arrayBtn">Show Array Magic</button>
+    <pre id="arrayOutput"></pre>
+
+  </div>
+
+  <script>
+    // ========================================================
+    // 1 INPUT EVENT + TEMPLATE LITERALS + let & const
+    // ========================================================
+    const nameInput = document.getElementById("nameInput");
+    const greetMsg = document.getElementById("greetMsg");
+
+    nameInput.addEventListener("input", () => {
+      const name = nameInput.value.trim();
+      // Template literal used here
+      greetMsg.textContent = name 
+        ? `Hello ${name}! Welcome to ES6 world ` 
+        : "";
+    });
+
+    // ========================================================
+    // 2 BUTTON CLICK EVENT + ARROW FUNCTION
+    // ========================================================
+    const clickBtn = document.getElementById("clickBtn");
+    const clickOutput = document.getElementById("clickOutput");
+
+    // Arrow function used for event
+    clickBtn.addEventListener("click", () => {
+      clickOutput.textContent = "Button clicked successfully ";
+    });
+
+    // ========================================================
+    // 3 FORM SUBMIT + DEFAULT PARAMETERS + e.preventDefault()
+    // ========================================================
+    const infoForm = document.getElementById("infoForm");
+    const formMessage = document.getElementById("formMessage");
+
+    // Default parameter function
+    const userInfo = (email = "Not provided", age = "Unknown") => {
+      return `Email: ${email}, Age: ${age}`;
+    };
+
+    infoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const age = document.getElementById("age").value;
+      formMessage.textContent = `Form Submitted ✔ — ${userInfo(email, age)}`;
+    });
+
+    // ========================================================
+    // 4. CLASS + CONSTRUCTOR + METHOD
+    // ========================================================
+    class Car {
+      constructor(brand, model, color) {
+        this.brand = brand;
+        this.model = model;
+        this.color = color;
+      }
+
+      // Method using template literal
+      display() {
+        return ` Car Info: ${this.brand} ${this.model} in ${this.color} color.`;
+      }
+    }
+
+    const showCarBtn = document.getElementById("showCarBtn");
+    const carOutput = document.getElementById("carOutput");
+
+    showCarBtn.addEventListener("click", () => {
+      const myCar = new Car("Tesla", "Model Y", "Red");
+      carOutput.textContent = myCar.display();
+    });
+
+    // ========================================================
+    // 5.ARRAY FEATURES: SPREAD, DESTRUCTURING, MAP, FILTER
+    // ========================================================
+    const arrayBtn = document.getElementById("arrayBtn");
+    const arrayOutput = document.getElementById("arrayOutput");
+
+    arrayBtn.addEventListener("click", () => {
+      const fruits = ["apple", "banana", "mango"];
+      const moreFruits = ["orange", "grapes"];
+      // Spread operator
+      const allFruits = [...fruits, ...moreFruits];
+
+      // Destructuring
+      const [first, second, ...rest] = allFruits;
+
+      // Map (creates a new array)
+      const upperCaseFruits = allFruits.map(f => f.toUpperCase());
+
+      // Filter (only fruits with name > 5 letters)
+      const longFruits = allFruits.filter(f => f.length > 5);
+
+      // Arrow + template literal for display
+      arrayOutput.textContent = `
+Original Fruits: ${fruits.join(", ")}
+Added More Fruits: ${moreFruits.join(", ")}
+All Fruits (Spread): ${allFruits.join(", ")}
+Destructuring -> First: ${first}, Second: ${second}
+Uppercase Fruits (map): ${upperCaseFruits.join(", ")}
+Long Named Fruits (filter): ${longFruits.join(", ")}
+      `;
+    });
+
+    // ========================================================
+    // 6.BONUS: OBJECT DESTRUCTURING + NESTED DATA
+    // ========================================================
+    const person = {
+      fullName: "Rithi",
+      address: { city: "Chennai", country: "India" },
+      hobbies: ["reading", "coding", "music"]
+    };
+
+    const { fullName, address: { city, country }, hobbies } = person;
+    console.log(` ${fullName} from ${city}, ${country}. Hobbies: ${hobbies.join(", ")}`);
+
+  </script>
+
+</body>
+</html>
+
+
